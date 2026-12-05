@@ -19,6 +19,14 @@ MAX_CHARS = 130
 MAX_WORDS = 20
 
 
+def count_words(text: str) -> int:
+    """Count words the way the gate does: split on whitespace.
+
+    A hyphenated token counts as one word, matching the entry gate.
+    """
+    return len(text.split())
+
+
 def validate_review(text: str) -> None:
     """Check the review is exactly one line, 1 to 130 chars, ~20 words.
 
@@ -46,10 +54,10 @@ def validate_review(text: str) -> None:
         print("error: review must not start or end with whitespace",
               file=sys.stderr)
         sys.exit(1)
-    if len(text.split()) > MAX_WORDS:
+    if count_words(text) > MAX_WORDS:
         print(
             f"error: review must be at most {MAX_WORDS} words, "
-            f"got {len(text.split())}",
+            f"got {count_words(text)}",
             file=sys.stderr,
         )
         sys.exit(1)
